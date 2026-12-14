@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernando &amp; Camila — Invitación</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/pdf.css">
+</head>
+<body>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-anillos" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12.2" cy="19" r="6.6"/><circle cx="19.8" cy="19" r="6.6"/>
+        <path d="M16 4.2l2.2 3.2L16 10.6l-2.2-3.2L16 4.2Z"/>
+      </symbol>
+      <symbol id="i-copas" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 5h6v5a3 3 0 0 1-6 0V5Z"/><path d="M11.5 13v7M8.5 22.5h6"/>
+        <path d="M17.5 5h6v5a3 3 0 0 1-6 0V5Z"/><path d="M20.5 13v7M17.5 22.5h6"/>
+      </symbol>
+      <symbol id="i-corazon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 26.5S6.5 20.6 6.5 13.9a5.1 5.1 0 0 1 9.5-2.5 5.1 5.1 0 0 1 9.5 2.5c0 6.7-9.5 12.6-9.5 12.6Z"/>
+      </symbol>
+      <symbol id="i-regalo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 12.5h21v13h-21z"/><path d="M4.5 8.5h23v4h-23z"/><path d="M16 8.5v17"/>
+        <path d="M16 8.5c-2.2-5.2-9.3-4.2-7.2 0M16 8.5c2.2-5.2 9.3-4.2 7.2 0"/>
+      </symbol>
+      <symbol id="i-musica" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 23.5V8.2l12-2.7v14.8"/>
+        <ellipse cx="9.8" cy="24.2" rx="3.2" ry="2.6"/><ellipse cx="21.8" cy="20.8" rx="3.2" ry="2.6"/>
+      </symbol>
+      <symbol id="i-calendario" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5.5" y="8" width="21" height="18" rx="2.5"/><path d="M5.5 13h21M11 4.5v6M21 4.5v6"/>
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5.5" y="5.5" width="21" height="21" rx="6"/><circle cx="16" cy="16" r="4.7"/>
+        <circle cx="23" cy="9" r="1" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-flecha" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 16h21M19 8.5l7.5 7.5-7.5 7.5"/>
+      </symbol>
+      <symbol id="i-colectivo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="6" width="22" height="16.5" rx="3"/><path d="M5 15h22M9 22.5v2M23 22.5v2"/>
+        <circle cx="10" cy="24.5" r="2"/><circle cx="22" cy="24.5" r="2"/>
+      </symbol>
+      <symbol id="i-cama" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 25V12"/><path d="M4.5 19h23v6"/>
+        <path d="M8 19v-4.5h7V19M16.5 19v-4.5h7V19"/>
+      </symbol>
+      <symbol id="i-hoja" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 6C15 6 7 11 7 19a6 6 0 0 0 6 6c8 0 13-8 13-19Z"/><path d="M9 25C13 19 18 14 24 10"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= 1. PORTADA ================= -->
+  <section class="page cover">
+    <img class="rama rama--cover-tl" src="assets/img/rama.svg" alt="">
+    <img class="rama rama--cover-tr" src="assets/img/rama.svg" alt="">
+    <img class="rama rama--cover-bl" src="assets/img/rama.svg" alt="">
+    <div class="cover__center">
+      <p class="kicker">La boda de</p>
+      <h1 class="cover__names">
+        <span id="c-nombre-a">Fernando</span>
+        <span class="cover__amp" aria-hidden="true">&amp;</span>
+        <span id="c-nombre-b">Camila</span>
+      </h1>
+      <p class="cover__saludo" id="c-saludo">¡NOS CASAMOS!</p>
+      <span class="cover__rule"></span>
+      <p class="cover__date" id="c-fecha">SÁBADO 20 DE NOVIEMBRE DE 2027</p>
+      <p class="cover__frase" id="c-frase"></p>
+    </div>
+    <p class="cover__foot" id="c-ciudad">Buenos Aires, Argentina</p>
+  </section>
+
+  <!-- ================= 2. EL GRAN DÍA ================= -->
+  <section class="page page--intro">
+    <img class="rama rama--p2" src="assets/img/rama.svg" alt="">
+    <div class="page__inner">
+      <p class="kicker" id="i-kicker">El gran día</p>
+      <h2 class="display" id="i-titulo">Queremos compartir nuestro gran día con vos.</h2>
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <p class="body-text" id="i-texto"></p>
+          <div class="date-card">
+            <span class="date-card__month" id="i-mes">NOV</span>
+            <span class="date-card__day" id="i-dia">20</span>
+            <span class="date-card__year" id="i-anio">2027</span>
+            <span class="date-card__time" id="i-hora">17:30 hs</span>
+          </div>
+          <p class="quote-small" id="i-cita"></p>
+        </div>
+        <div class="intro-photos">
+          <figure class="ph ph--arch ph--main"><img id="i-foto-1" src="assets/photos/foto-07.jpg" alt="Fernando y Camila"></figure>
+          <figure class="ph ph--round ph--overlap"><img id="i-foto-2" src="assets/photos/foto-03.jpg" alt="Un momento juntos"></figure>
+        </div>
+      </div>
+    </div>
+    <footer class="pfoot"><span id="pf-1">F &amp; C</span><span>02</span></footer>
+  </section>
+
+  <!-- ================= 3. CEREMONIA Y FIESTA ================= -->
+  <section class="page page--events">
+    <div class="page__inner">
+      <div class="page-head">
+        <p class="kicker">El día</p>
+        <h2 class="display display--sm">Ceremonia <span class="amp-small">&amp;</span> Fiesta</h2>
+      </div>
+
+      <div class="events-grid">
+        <article class="event-col">
+          <div class="event-icon"><svg class="icon"><use href="#i-anillos"/></svg></div>
+          <p class="kicker" id="e1-etiqueta">Ceremonia</p>
+          <h3 class="event-place" id="e1-lugar"></h3>
+          <p class="event-addr"><span id="e1-dir"></span><br><span id="e1-ciudad"></span></p>
+          <p class="event-time" id="e1-hora"></p>
+          <a class="maplink" id="e1-mapa" href="#">
+            <svg class="icon"><use href="#i-flecha"/></svg>
+            <span>Cómo llegar</span>
+          </a>
+        </article>
+
+        <div class="vrule"><span></span></div>
+
+        <article class="event-col">
+          <div class="event-icon"><svg class="icon"><use href="#i-copas"/></svg></div>
+          <p class="kicker" id="e2-etiqueta">Fiesta</p>
+          <h3 class="event-place" id="e2-lugar"></h3>
+          <p class="event-addr"><span id="e2-dir"></span><br><span id="e2-ciudad"></span></p>
+          <p class="event-time" id="e2-hora"></p>
+          <a class="maplink" id="e2-mapa" href="#">
+            <svg class="icon"><use href="#i-flecha"/></svg>
+            <span>Cómo llegar</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="map-note">
+        <svg class="icon"><use href="#i-hoja"/></svg>
+        <p id="e-nota"></p>
+      </div>
+    </div>
+    <footer class="pfoot"><span id="pf-2">F &amp; C</span><span>03</span></footer>
+  </section>
+
+  <!-- ================= 4. GALERÍA ================= -->
+  <section class="page page--gallery">
+    <div class="page__inner">
+      <div class="page-head">
+        <p class="kicker" id="g-etiqueta">Galería</p>
+        <h2 class="display display--sm" id="g-titulo"></h2>
+        <p class="sub" id="g-sub"></p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="ph ph--arch g1"><img id="g-foto-1" alt=""></figure>
+        <figure class="ph ph--arch g2"><img id="g-foto-2" alt=""></figure>
+        <figure class="ph ph--soft g3"><img id="g-foto-3" alt=""></figure>
+        <figure class="ph ph--soft g4"><img id="g-foto-4" alt=""></figure>
+        <figure class="ph ph--soft g5"><img id="g-foto-5" alt=""></figure>
+      </div>
+      <p class="quote-small quote-small--center" id="g-cita"></p>
+    </div>
+    <footer class="pfoot"><span id="pf-3">F &amp; C</span><span>04</span></footer>
+  </section>
+
+  <!-- ================= 5. DRESS CODE + ADULTOS ================= -->
+  <section class="page page--dress">
+    <div class="page__inner">
+      <div class="dress-grid">
+        <div class="dress-copy">
+          <p class="kicker" id="d-etiqueta">Dress code</p>
+          <h2 class="display display--sm" id="d-titulo"></h2>
+          <p class="body-text" id="d-texto"></p>
+        </div>
+        <div class="palette-wrap">
+          <div class="palette" id="d-palette"></div>
+          <p class="palette-note" id="d-paleta-nota"></p>
+        </div>
+      </div>
+
+      <div class="adults-box">
+        <div class="event-icon event-icon--sm"><svg class="icon"><use href="#i-corazon"/></svg></div>
+        <h3 id="d-adultos-titulo"></h3>
+        <p class="body-text" id="d-adultos-texto"></p>
+      </div>
+
+      <p class="closing-line" id="d-cierre"></p>
+    </div>
+    <footer class="pfoot"><span id="pf-4">F &amp; C</span><span>05</span></footer>
+  </section>
+
+  <!-- ================= 6. REGALOS + INSTAGRAM ================= -->
+  <section class="page page--gifts">
+    <div class="page__inner">
+      <div class="page-head">
+        <p class="kicker" id="r-etiqueta">Regalos</p>
+        <h2 class="display display--sm" id="r-titulo"></h2>
+        <p class="body-text body-text--center" id="r-texto"></p>
+      </div>
+
+      <div class="gift-card">
+        <div class="event-icon event-icon--sm"><svg class="icon"><use href="#i-regalo"/></svg></div>
+        <p class="gift-label">Alias</p>
+        <p class="gift-alias" id="r-alias"></p>
+        <dl class="gift-data">
+          <div><dt>Titular</dt><dd id="r-titular"></dd></div>
+          <div><dt>Banco</dt><dd id="r-banco"></dd></div>
+          <div class="gift-data__wide"><dt>CBU</dt><dd id="r-cbu"></dd></div>
+        </dl>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="ig-block">
+          <p class="kicker">Instagram</p>
+          <a class="ig-user" id="r-ig-link" href="#"><span id="r-ig-user"></span></a>
+          <p class="body-text" id="r-ig-texto"></p>
+          <span class="hashtag" id="r-hashtag"></span>
+        </div>
+        <div class="dj-block">
+          <div class="event-icon event-icon--sm"><svg class="icon"><use href="#i-musica"/></svg></div>
+          <p class="kicker" id="r-dj-etiqueta">La música</p>
+          <h3 id="r-dj-titulo"></h3>
+          <p class="body-text" id="r-dj-texto"></p>
+          <a class="dj-link" id="r-dj-link" href="#"><span id="r-dj-boton"></span> <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+    <footer class="pfoot"><span id="pf-5">F &amp; C</span><span>06</span></footer>
+  </section>
+
+  <!-- ================= 7. RSVP + LOGÍSTICA ================= -->
+  <section class="page page--rsvp">
+    <img class="rama rama--rsvp" src="assets/img/rama.svg" alt="">
+    <img class="rama rama--rsvp-br" src="assets/img/rama.svg" alt="">
+    <div class="page__inner page__inner--rsvp">
+      <p class="kicker kicker--light" id="s-etiqueta">Confirmación</p>
+      <h2 class="rsvp-title" id="s-titulo"></h2>
+      <p class="rsvp-text" id="s-texto"></p>
+      <p class="rsvp-deadline">Confirmá antes del <strong id="s-fecha"></strong></p>
+      <a class="rsvp-button" id="s-link" href="#">
+        <span id="s-boton">Confirmar asistencia</span>
+        <svg class="icon"><use href="#i-flecha"/></svg>
+      </a>
+      <a class="rsvp-cal" id="s-cal" href="#">
+        <svg class="icon"><use href="#i-calendario"/></svg>
+        <span id="s-cal-texto">Agendar en Google Calendar</span>
+      </a>
+
+      <div class="rsvp-rule"></div>
+
+      <div class="logistics">
+        <div class="logistics-col">
+          <div class="logistics-title"><svg class="icon"><use href="#i-colectivo"/></svg><span id="s-transporte-etiqueta"></span></div>
+          <p id="s-transporte-texto"></p>
+        </div>
+        <div class="logistics-col">
+          <div class="logistics-title"><svg class="icon"><use href="#i-cama"/></svg><span id="s-hospedaje-etiqueta"></span></div>
+          <p id="s-hospedaje-texto"></p>
+          <ul class="hotel-list" id="s-hoteles"></ul>
+        </div>
+      </div>
+    </div>
+    <footer class="pfoot pfoot--light"><span id="pf-6">F &amp; C</span><span>07</span></footer>
+  </section>
+
+  <!-- ================= 8. CIERRE ================= -->
+  <section class="page page--close">
+    <div class="close__bg" id="close-bg"></div>
+    <div class="close__overlay"></div>
+    <div class="close__inner">
+      <p class="kicker kicker--light">Gracias por ser parte</p>
+      <p class="close__quote" id="close-frase"></p>
+      <span class="close__rule"></span>
+      <p class="close__monogram">F <span>&amp;</span> C</p>
+      <p class="close__names" id="close-nombres"></p>
+      <p class="close__date" id="close-fecha"></p>
+    </div>
+  </section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/pdf.js"></script>
+</body>
+</html>

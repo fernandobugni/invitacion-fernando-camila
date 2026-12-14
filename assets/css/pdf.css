@@ -1,0 +1,954 @@
+/* ============================================================
+   FERNANDO & CAMILA — PDF A4
+   ============================================================ */
+
+:root {
+  --papel: #f7f3ea;
+  --papel-oscuro: #efe8da;
+  --salvia: #7c8f72;
+  --salvia-oscura: #5e7058;
+  --oliva: #a9b39a;
+  --dorado: #b8965a;
+  --tinta: #2f3329;
+  --tinta-suave: #5d6157;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+}
+
+@page { size: A4; margin: 0; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--tinta);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon { width: 18px; height: 18px; }
+
+/* ---------- página base ---------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: var(--papel);
+  page-break-after: always;
+  break-after: page;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.page__inner {
+  position: absolute;
+  inset: 18mm 20mm 20mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.pfoot {
+  position: absolute;
+  left: 20mm;
+  right: 20mm;
+  bottom: 11mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 3mm;
+  border-top: 1px solid rgba(169, 179, 154, 0.4);
+  font-size: 6.5pt;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.pfoot--light {
+  border-top-color: rgba(247, 243, 234, 0.25);
+  color: rgba(247, 243, 234, 0.7);
+}
+
+/* ---------- tipografía ---------- */
+
+.kicker {
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--salvia-oscura);
+}
+
+.kicker--light { color: rgba(247, 243, 234, 0.82); }
+
+.display {
+  margin-top: 7mm;
+  font-family: var(--serif);
+  font-size: 31pt;
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.display--sm { font-size: 25pt; }
+
+.display .amp-small {
+  font-style: italic;
+  color: var(--dorado);
+}
+
+.sub {
+  margin-top: 4mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12pt;
+  color: var(--tinta-suave);
+}
+
+.body-text {
+  margin-top: 5mm;
+  max-width: 78mm;
+  font-size: 9pt;
+  line-height: 1.75;
+  color: var(--tinta-suave);
+}
+
+.body-text--center {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 120mm;
+  text-align: center;
+}
+
+.quote-small {
+  margin-top: 9mm;
+  padding-left: 6mm;
+  border-left: 1px solid rgba(184, 150, 90, 0.55);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11.5pt;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.quote-small--center {
+  margin: 12mm auto 0;
+  padding: 5mm 0 0;
+  border-left: 0;
+  border-top: 1px solid rgba(184, 150, 90, 0.45);
+  max-width: 120mm;
+  text-align: center;
+}
+
+.page-head { text-align: center; }
+
+/* ---------- fotos ---------- */
+
+.ph {
+  margin: 0;
+  overflow: hidden;
+  background: var(--papel-oscuro);
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph--arch { border-radius: 999px 999px 3mm 3mm; }
+.ph--soft { border-radius: 2mm; }
+.ph--round { border-radius: 50%; border: 3mm solid var(--papel); }
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+
+.cover { background: var(--papel); }
+
+.rama {
+  position: absolute;
+  pointer-events: none;
+}
+
+.rama--cover-tl {
+  top: -6mm;
+  left: -8mm;
+  width: 118mm;
+  opacity: 0.95;
+}
+
+.rama--cover-tr {
+  top: -8mm;
+  right: -8mm;
+  width: 100mm;
+  transform: scaleX(-1);
+  opacity: 0.8;
+}
+
+.rama--cover-bl {
+  bottom: -6mm;
+  left: -8mm;
+  width: 70mm;
+  transform: scaleY(-1) rotate(5deg);
+  opacity: 0.5;
+}
+
+.rama--p2 {
+  bottom: -8mm;
+  right: -10mm;
+  width: 76mm;
+  transform: rotate(180deg);
+  opacity: 0.28;
+}
+
+.cover__center {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 160mm;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.cover__names {
+  margin: 9mm 0 0;
+  font-family: var(--sans);
+  font-size: 38pt;
+  font-weight: 200;
+  line-height: 0.98;
+  letter-spacing: 0.13em;
+  text-indent: 0.13em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.cover__names span { display: block; }
+
+.cover__amp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7mm;
+  margin: 3mm 0 2mm;
+  font-family: var(--serif);
+  font-size: 23pt;
+  font-style: italic;
+  line-height: 0.7;
+  letter-spacing: 0;
+  color: var(--dorado);
+  text-indent: 0;
+}
+
+.cover__amp::before,
+.cover__amp::after {
+  content: "";
+  width: 26mm;
+  height: 0.3mm;
+  background: rgba(184, 150, 90, 0.55);
+}
+
+.cover__saludo {
+  margin-top: 9mm;
+  font-size: 8.5pt;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.cover__rule {
+  display: block;
+  width: 1px;
+  height: 10mm;
+  margin: 6mm auto;
+  background: rgba(124, 143, 114, 0.5);
+}
+
+.cover__date {
+  font-size: 8pt;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--salvia-oscura);
+}
+
+.cover__frase {
+  max-width: 104mm;
+  margin: 8mm auto 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13pt;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.cover__foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16mm;
+  text-align: center;
+  font-size: 6.5pt;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+/* ============================================================
+   PÁGINA 2 — EL GRAN DÍA
+   ============================================================ */
+
+.page--intro .display {
+  max-width: 152mm;
+  margin-top: 6mm;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14mm;
+  margin-top: 13mm;
+  flex: 1;
+}
+
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.date-card {
+  display: flex;
+  align-items: baseline;
+  gap: 4mm;
+  min-width: 74mm;
+  margin-top: 9mm;
+  padding: 4.5mm 0;
+  border-top: 1px solid rgba(184, 150, 90, 0.55);
+  border-bottom: 1px solid rgba(184, 150, 90, 0.55);
+}
+
+.date-card__month {
+  font-size: 8pt;
+  letter-spacing: 0.22em;
+  color: var(--salvia-oscura);
+}
+
+.date-card__day {
+  font-family: var(--serif);
+  font-size: 36pt;
+  font-weight: 300;
+  line-height: 0.75;
+  color: var(--tinta);
+}
+
+.date-card__year {
+  font-size: 10pt;
+  color: var(--tinta-suave);
+}
+
+.date-card__time {
+  margin-left: auto;
+  font-size: 7pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.intro-photos {
+  position: relative;
+  align-self: start;
+  height: 110mm;
+  min-height: 0;
+}
+
+.ph--main {
+  width: 78mm;
+  height: 102mm;
+  margin-left: auto;
+  box-shadow: 0 10mm 20mm -10mm rgba(47, 51, 41, 0.35);
+}
+
+.ph--overlap {
+  position: absolute;
+  right: -4mm;
+  bottom: -4mm;
+  width: 38mm;
+  height: 38mm;
+  box-shadow: 0 8mm 16mm -8mm rgba(47, 51, 41, 0.4);
+}
+
+.intro-copy .quote-small { margin-top: auto; padding-top: 9mm; }
+
+/* ============================================================
+   PÁGINA 3 — CEREMONIA Y FIESTA
+   ============================================================ */
+
+.page--events .page-head { margin-top: 4mm; }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 13mm;
+  margin-top: 20mm;
+  align-items: start;
+}
+
+.event-col { text-align: center; }
+
+.event-icon {
+  display: grid;
+  place-items: center;
+  width: 17mm;
+  height: 17mm;
+  margin: 0 auto 6mm;
+  border: 0.3mm solid rgba(124, 143, 114, 0.5);
+  border-radius: 50%;
+  color: var(--salvia-oscura);
+}
+
+.event-icon .icon { width: 8mm; height: 8mm; }
+.event-icon--sm { width: 12mm; height: 12mm; margin-bottom: 4mm; }
+.event-icon--sm .icon { width: 6mm; height: 6mm; }
+
+.event-place {
+  margin-top: 5mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18pt;
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--tinta);
+}
+
+.event-addr {
+  margin-top: 4mm;
+  font-size: 8.5pt;
+  line-height: 1.65;
+  color: var(--tinta-suave);
+}
+
+.event-time {
+  margin-top: 3mm;
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.maplink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin-top: 7mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid rgba(184, 150, 90, 0.5);
+  font-size: 7pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--salvia-oscura);
+}
+
+.maplink .icon { width: 4.5mm; height: 4.5mm; }
+
+.vrule {
+  position: relative;
+  width: 1px;
+  height: 100mm;
+  background: linear-gradient(transparent, rgba(169, 179, 154, 0.7), transparent);
+}
+
+.vrule span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.4mm;
+  height: 2.4mm;
+  border: 0.3mm solid var(--dorado);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.map-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4mm;
+  margin-top: auto;
+  padding-top: 9mm;
+  border-top: 1px solid rgba(169, 179, 154, 0.4);
+  color: var(--tinta-suave);
+}
+
+.map-note .icon { width: 6mm; height: 6mm; color: var(--salvia); }
+
+.map-note p {
+  max-width: 120mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11pt;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* ============================================================
+   PÁGINA 4 — GALERÍA
+   ============================================================ */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4mm;
+  margin-top: 12mm;
+}
+
+.g1, .g2 { grid-column: span 3; height: 90mm; }
+.g3, .g4, .g5 { grid-column: span 2; height: 55mm; }
+
+/* ============================================================
+   PÁGINA 5 — DRESS CODE
+   ============================================================ */
+
+.dress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18mm;
+  margin-top: 10mm;
+}
+
+.dress-copy .display { margin-top: 6mm; }
+.dress-copy .body-text { max-width: 70mm; }
+
+.palette-wrap { text-align: center; }
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4mm;
+}
+
+.palette-dot {
+  width: 13mm;
+  height: 13mm;
+  border-radius: 50%;
+  border: 0.3mm solid rgba(47, 51, 41, 0.12);
+  box-shadow: inset 0 -1.5mm 4mm rgba(47, 51, 41, 0.12);
+}
+
+.palette-note {
+  margin-top: 7mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 10.5pt;
+  color: var(--tinta-suave);
+}
+
+.adults-box {
+  margin-top: 26mm;
+  padding: 11mm 18mm;
+  border: 0.3mm solid rgba(169, 179, 154, 0.55);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.adults-box h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20pt;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.adults-box .body-text {
+  margin: 4mm auto 0;
+  max-width: 120mm;
+}
+
+.closing-line {
+  margin-top: auto;
+  padding-top: 12mm;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11pt;
+  color: var(--tinta-suave);
+}
+
+/* ============================================================
+   PÁGINA 6 — REGALOS + INSTAGRAM
+   ============================================================ */
+
+.gift-card {
+  position: relative;
+  width: 128mm;
+  margin: 10mm auto 0;
+  padding: 10mm 14mm;
+  border: 0.3mm solid rgba(184, 150, 90, 0.45);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.gift-card::before,
+.gift-card::after {
+  content: "";
+  position: absolute;
+  width: 7mm;
+  height: 7mm;
+  border-color: var(--dorado);
+  border-style: solid;
+  opacity: 0.65;
+}
+
+.gift-card::before { top: 2.5mm; left: 2.5mm; border-width: 0.3mm 0 0 0.3mm; }
+.gift-card::after { right: 2.5mm; bottom: 2.5mm; border-width: 0 0.3mm 0.3mm 0; }
+
+.gift-label {
+  font-size: 6.5pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.gift-alias {
+  margin-top: 2mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 23pt;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+
+.gift-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin: 7mm 0 0;
+  padding-top: 5mm;
+  border-top: 1px solid rgba(169, 179, 154, 0.4);
+  text-align: center;
+}
+
+.gift-data__wide {
+  grid-column: 1 / -1;
+  margin-top: 2mm;
+  padding-top: 4mm;
+  border-top: 1px solid rgba(169, 179, 154, 0.25);
+}
+
+.gift-data dt {
+  font-size: 5.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.gift-data dd {
+  margin: 1.5mm 0 0;
+  font-size: 7.5pt;
+  color: var(--tinta);
+  word-break: break-word;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14mm;
+  margin-top: auto;
+  padding-top: 9mm;
+  border-top: 1px solid rgba(169, 179, 154, 0.4);
+}
+
+.ig-user {
+  display: inline-block;
+  margin-top: 3mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21pt;
+  line-height: 1.1;
+  color: var(--tinta);
+}
+
+.ig-block .body-text { max-width: 72mm; }
+
+.hashtag {
+  display: inline-block;
+  margin-top: 4mm;
+  padding: 1.5mm 4mm;
+  border: 0.3mm solid rgba(184, 150, 90, 0.5);
+  border-radius: 999px;
+  font-size: 6.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.dj-block h3 {
+  margin: 3mm 0 0;
+  font-family: var(--serif);
+  font-size: 18pt;
+  font-weight: 400;
+}
+
+.dj-block .body-text { max-width: 68mm; }
+
+.dj-link {
+  display: inline-block;
+  margin-top: 4mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid rgba(184, 150, 90, 0.5);
+  font-size: 7pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--salvia-oscura);
+}
+
+.dj-link .arrow { font-family: var(--sans); }
+
+/* ============================================================
+   PÁGINA 7 — RSVP
+   ============================================================ */
+
+.page--rsvp {
+  color: var(--papel);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    linear-gradient(180deg, #5e7058, #4c5b46 100%);
+}
+
+.rama--rsvp {
+  top: -30mm;
+  left: -34mm;
+  width: 118mm;
+  opacity: 0.12;
+  transform: rotate(8deg);
+}
+
+.rama--rsvp-br {
+  right: -20mm;
+  bottom: -22mm;
+  width: 150mm;
+  opacity: 0.08;
+  transform: rotate(180deg);
+}
+
+.page__inner--rsvp {
+  inset: 25mm 24mm 22mm;
+  text-align: center;
+}
+
+.rsvp-title {
+  margin-top: 8mm;
+  font-family: var(--serif);
+  font-size: 34pt;
+  font-weight: 300;
+  line-height: 1.02;
+  color: var(--papel);
+}
+
+.rsvp-text {
+  margin: 7mm auto 0;
+  max-width: 122mm;
+  font-size: 9pt;
+  line-height: 1.75;
+  color: rgba(247, 243, 234, 0.8);
+}
+
+.rsvp-deadline {
+  margin-top: 8mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11.5pt;
+  color: rgba(247, 243, 234, 0.85);
+}
+
+.rsvp-deadline strong { font-weight: 500; color: var(--papel); }
+
+.rsvp-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4mm;
+  margin-top: 9mm;
+  padding: 4mm 9mm;
+  border: 0.3mm solid rgba(247, 243, 234, 0.6);
+  border-radius: 999px;
+  font-size: 7pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--papel);
+}
+
+.rsvp-button .icon { width: 4.5mm; height: 4.5mm; }
+
+.rsvp-cal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5mm;
+  margin-top: 6mm;
+  font-size: 6.5pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 234, 0.7);
+}
+
+.rsvp-cal .icon { width: 4mm; height: 4mm; }
+
+.rsvp-rule {
+  margin: 13mm 0 10mm;
+  border-top: 1px solid rgba(247, 243, 234, 0.24);
+}
+
+.logistics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16mm;
+  text-align: left;
+}
+
+.logistics-col p {
+  margin-top: 4mm;
+  font-size: 8pt;
+  line-height: 1.65;
+  color: rgba(247, 243, 234, 0.76);
+}
+
+.logistics-title {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  font-size: 7pt;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--papel);
+}
+
+.logistics-title .icon { width: 5mm; height: 5mm; }
+
+.hotel-list {
+  margin: 4mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hotel-list li + li {
+  margin-top: 3mm;
+  padding-top: 3mm;
+  border-top: 1px solid rgba(247, 243, 234, 0.16);
+}
+
+.hotel-list .name {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 10.5pt;
+  color: var(--papel);
+}
+
+.hotel-list .addr {
+  display: block;
+  font-size: 7pt;
+  color: rgba(247, 243, 234, 0.68);
+}
+
+/* ============================================================
+   PÁGINA 8 — CIERRE
+   ============================================================ */
+
+.page--close { background: var(--tinta); }
+
+.close__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.close__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(35, 40, 32, 0.5), rgba(35, 40, 32, 0.34) 45%, rgba(35, 40, 32, 0.68)),
+    radial-gradient(80% 80% at 50% 50%, transparent, rgba(35, 40, 32, 0.3));
+}
+
+.close__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30mm;
+  text-align: center;
+  color: var(--papel);
+}
+
+.close__quote {
+  max-width: 132mm;
+  margin-top: 9mm;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 27pt;
+  font-weight: 300;
+  line-height: 1.22;
+}
+
+.close__rule {
+  width: 1px;
+  height: 14mm;
+  margin: 12mm 0;
+  background: rgba(247, 243, 234, 0.5);
+}
+
+.close__monogram {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24pt;
+  color: var(--dorado);
+}
+
+.close__monogram span { padding: 0 0.12em; }
+
+.close__names {
+  margin-top: 5mm;
+  font-size: 8pt;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 234, 0.85);
+}
+
+.close__date {
+  margin-top: 3mm;
+  font-size: 7pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 234, 0.65);
+}

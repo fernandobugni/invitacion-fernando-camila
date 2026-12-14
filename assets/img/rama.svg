@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#55684F"/><stop offset="1" stop-color="#93A584"/>
+  </linearGradient>
+  <linearGradient id="g2" x1="100" y1="0" x2="700" y2="760" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#6D8062"/><stop offset="1" stop-color="#AEBBA0"/>
+  </linearGradient>
+  <linearGradient id="g3" x1="0" y1="300" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#4E6149"/><stop offset="1" stop-color="#7F9271"/>
+  </linearGradient>
+  <linearGradient id="g4" x1="150" y1="0" x2="750" y2="700" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#93A584"/><stop offset="1" stop-color="#C6D0B8"/>
+  </linearGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#66795B"/><stop offset="1" stop-color="#8FA080"/>
+  </linearGradient>
+  <path id="leaf" d="M0 0 C20 -19 52 -20 76 0 C52 20 20 19 0 0 Z"/>
+  <filter id="wc" x="-25%" y="-25%" width="150%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="9" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+    <feGaussianBlur in="disp" stdDeviation="0.45"/>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</defs>
+<g></g>
+<g filter="url(#wc)">
+<path d="M-40 60 C90 90 190 230 250 420" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<path d="M-20 10 C80 30 220 80 360 150" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<path d="M10 -30 C60 120 150 230 300 300" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<path d="M-30 160 C60 210 120 300 150 420" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<path d="M60 -20 C120 40 190 60 280 60" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<path d="M-50 330 C-10 450 30 560 90 640" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<path d="M-70 560 C-30 650 10 720 60 780" stroke="url(#stem)" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+<use href="#leaf" transform="translate(-14.1 67.5) rotate(-39.9) scale(1.009)" fill="url(#g2)" opacity="0.94"/>
+<use href="#leaf" transform="translate(21.3 83.3) rotate(103.2) scale(0.863)" fill="url(#g4)" opacity="0.62"/>
+<use href="#leaf" transform="translate(58.2 106.9) rotate(-17.3) scale(1.232)" fill="url(#g3)" opacity="0.81"/>
+<use href="#leaf" transform="translate(95.8 139.7) rotate(109.9) scale(0.782)" fill="url(#g1)" opacity="0.90"/>
+<use href="#leaf" transform="translate(125.5 172.7) rotate(-6.4) scale(0.727)" fill="url(#g2)" opacity="0.80"/>
+<use href="#leaf" transform="translate(149.6 205.1) rotate(126.1) scale(0.593)" fill="url(#g3)" opacity="0.80"/>
+<use href="#leaf" transform="translate(182.9 259.4) rotate(-2.2) scale(0.801)" fill="url(#g2)" opacity="0.75"/>
+<use href="#leaf" transform="translate(202.5 297.8) rotate(113.7) scale(0.502)" fill="url(#g4)" opacity="0.88"/>
+<use href="#leaf" transform="translate(230.3 363.3) rotate(-4.3) scale(0.599)" fill="url(#g2)" opacity="0.94"/>
+<use href="#leaf" transform="translate(246.4 408.7) rotate(134.0) scale(0.438)" fill="url(#g3)" opacity="0.72"/>
+<use href="#leaf" transform="translate(2.4 14.8) rotate(75.5) scale(0.625)" fill="url(#g2)" opacity="0.73"/>
+<use href="#leaf" transform="translate(32.4 22.2) rotate(-38.8) scale(0.701)" fill="url(#g2)" opacity="0.81"/>
+<use href="#leaf" transform="translate(57.9 29.3) rotate(79.6) scale(0.838)" fill="url(#g4)" opacity="0.65"/>
+<use href="#leaf" transform="translate(91.9 39.6) rotate(-55.8) scale(0.983)" fill="url(#g1)" opacity="0.66"/>
+<use href="#leaf" transform="translate(119.0 48.5) rotate(81.0) scale(0.588)" fill="url(#g1)" opacity="0.87"/>
+<use href="#leaf" transform="translate(143.5 57.1) rotate(-50.3) scale(0.782)" fill="url(#g1)" opacity="0.79"/>
+<use href="#leaf" transform="translate(183.2 71.8) rotate(93.7) scale(0.837)" fill="url(#g1)" opacity="0.88"/>
+<use href="#leaf" transform="translate(217.2 85.3) rotate(-31.6) scale(0.615)" fill="url(#g2)" opacity="0.94"/>
+<use href="#leaf" transform="translate(242.7 95.9) rotate(84.4) scale(0.731)" fill="url(#g4)" opacity="0.64"/>
+<use href="#leaf" transform="translate(283.2 113.6) rotate(-46.9) scale(0.620)" fill="url(#g3)" opacity="0.92"/>
+<use href="#leaf" transform="translate(318.1 129.6) rotate(80.1) scale(0.637)" fill="url(#g1)" opacity="0.64"/>
+<use href="#leaf" transform="translate(351.6 145.8) rotate(-25.4) scale(0.447)" fill="url(#g4)" opacity="0.90"/>
+<use href="#leaf" transform="translate(26.1 13.5) rotate(-3.3) scale(1.012)" fill="url(#g3)" opacity="0.72"/>
+<use href="#leaf" transform="translate(42.5 50.2) rotate(112.1) scale(0.809)" fill="url(#g3)" opacity="0.66"/>
+<use href="#leaf" transform="translate(63.9 90.1) rotate(-8.6) scale(0.872)" fill="url(#g1)" opacity="0.85"/>
+<use href="#leaf" transform="translate(96.7 139.2) rotate(115.5) scale(0.607)" fill="url(#g4)" opacity="0.85"/>
+<use href="#leaf" transform="translate(120.4 168.4) rotate(-20.5) scale(0.747)" fill="url(#g3)" opacity="0.72"/>
+<use href="#leaf" transform="translate(160.3 208.8) rotate(110.8) scale(0.691)" fill="url(#g1)" opacity="0.83"/>
+<use href="#leaf" transform="translate(194.3 236.9) rotate(-14.8) scale(0.815)" fill="url(#g2)" opacity="0.92"/>
+<use href="#leaf" transform="translate(236.1 265.5) rotate(90.1) scale(0.682)" fill="url(#g3)" opacity="0.63"/>
+<use href="#leaf" transform="translate(291.1 295.8) rotate(-20.1) scale(0.443)" fill="url(#g2)" opacity="0.76"/>
+<use href="#leaf" transform="translate(-13.2 170.0) rotate(78.6) scale(0.637)" fill="url(#g1)" opacity="0.68"/>
+<use href="#leaf" transform="translate(24.9 198.6) rotate(-25.7) scale(0.961)" fill="url(#g3)" opacity="0.79"/>
+<use href="#leaf" transform="translate(58.7 232.7) rotate(107.2) scale(0.905)" fill="url(#g4)" opacity="0.71"/>
+<use href="#leaf" transform="translate(90.7 276.3) rotate(-17.3) scale(0.807)" fill="url(#g4)" opacity="0.93"/>
+<use href="#leaf" transform="translate(114.8 320.1) rotate(136.7) scale(0.594)" fill="url(#g3)" opacity="0.84"/>
+<use href="#leaf" transform="translate(130.0 355.7) rotate(1.7) scale(0.568)" fill="url(#g2)" opacity="0.70"/>
+<use href="#leaf" transform="translate(148.2 412.8) rotate(145.8) scale(0.695)" fill="url(#g4)" opacity="0.63"/>
+<use href="#leaf" transform="translate(72.4 -8.3) rotate(-15.4) scale(1.053)" fill="url(#g3)" opacity="0.82"/>
+<use href="#leaf" transform="translate(96.3 10.7) rotate(93.4) scale(1.059)" fill="url(#g2)" opacity="0.64"/>
+<use href="#leaf" transform="translate(126.0 28.6) rotate(-23.1) scale(0.758)" fill="url(#g1)" opacity="0.67"/>
+<use href="#leaf" transform="translate(151.7 39.9) rotate(81.4) scale(0.937)" fill="url(#g3)" opacity="0.90"/>
+<use href="#leaf" transform="translate(183.6 49.8) rotate(-49.2) scale(0.680)" fill="url(#g2)" opacity="0.75"/>
+<use href="#leaf" transform="translate(213.7 55.6) rotate(63.3) scale(0.739)" fill="url(#g2)" opacity="0.95"/>
+<use href="#leaf" transform="translate(237.3 58.3) rotate(-50.7) scale(0.713)" fill="url(#g2)" opacity="0.76"/>
+<use href="#leaf" transform="translate(274.6 60.0) rotate(53.1) scale(0.568)" fill="url(#g4)" opacity="0.84"/>
+<use href="#leaf" transform="translate(-39.0 362.8) rotate(129.9) scale(1.037)" fill="url(#g2)" opacity="0.83"/>
+<use href="#leaf" transform="translate(-24.4 404.7) rotate(-4.5) scale(0.582)" fill="url(#g1)" opacity="0.91"/>
+<use href="#leaf" transform="translate(-11.9 438.9) rotate(129.6) scale(0.957)" fill="url(#g1)" opacity="0.67"/>
+<use href="#leaf" transform="translate(0.9 472.1) rotate(14.5) scale(0.718)" fill="url(#g3)" opacity="0.72"/>
+<use href="#leaf" transform="translate(14.6 504.9) rotate(138.0) scale(0.778)" fill="url(#g2)" opacity="0.72"/>
+<use href="#leaf" transform="translate(30.6 539.9) rotate(15.2) scale(0.602)" fill="url(#g1)" opacity="0.72"/>
+<use href="#leaf" transform="translate(49.3 576.3) rotate(135.7) scale(0.487)" fill="url(#g4)" opacity="0.80"/>
+<use href="#leaf" transform="translate(67.5 607.1) rotate(4.6) scale(0.630)" fill="url(#g4)" opacity="0.69"/>
+<use href="#leaf" transform="translate(84.6 632.6) rotate(104.4) scale(0.643)" fill="url(#g2)" opacity="0.66"/>
+<use href="#leaf" transform="translate(-59.6 583.0) rotate(2.4) scale(0.691)" fill="url(#g4)" opacity="0.94"/>
+<use href="#leaf" transform="translate(-45.7 612.2) rotate(127.7) scale(0.775)" fill="url(#g3)" opacity="0.75"/>
+<use href="#leaf" transform="translate(-30.6 641.9) rotate(-5.7) scale(0.558)" fill="url(#g1)" opacity="0.68"/>
+<use href="#leaf" transform="translate(-11.5 676.6) rotate(116.8) scale(0.596)" fill="url(#g1)" opacity="0.91"/>
+<use href="#leaf" transform="translate(5.9 705.4) rotate(3.6) scale(0.725)" fill="url(#g1)" opacity="0.72"/>
+<use href="#leaf" transform="translate(20.9 728.1) rotate(119.1) scale(0.674)" fill="url(#g2)" opacity="0.66"/>
+<use href="#leaf" transform="translate(36.2 749.6) rotate(-15.5) scale(0.720)" fill="url(#g1)" opacity="0.71"/>
+<use href="#leaf" transform="translate(57.0 776.4) rotate(110.6) scale(0.621)" fill="url(#g4)" opacity="0.62"/>
+<circle cx="241.1" cy="412.5" r="3.36" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="254.3" cy="415.7" r="2.95" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="255.7" cy="400.6" r="3.87" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="340.4" cy="145.8" r="3.19" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="340.5" cy="144.6" r="2.46" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="342.9" cy="139.1" r="3.54" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="272.8" cy="288.8" r="2.48" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="284.9" cy="307.5" r="2.59" fill="#9CAE8C" opacity="0.8"/>
+<circle cx="298.1" cy="293.4" r="2.84" fill="#9CAE8C" opacity="0.8"/>
+</g>
+</svg>
