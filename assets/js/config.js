@@ -28,9 +28,9 @@ window.CONFIG = {
   /* ---------- FECHA DEL EVENTO ---------- */
   evento: {
     // Fecha y hora exactas (para la cuenta regresiva y el calendario)
-    fechaISO: "2027-11-20T17:30:00-03:00",
-    fechaCorta: "20 · 11 · 2027",
-    fechaLarga: "SÁBADO 20 DE NOVIEMBRE DE 2027",
+    fechaISO: "2027-02-21T12:15:00-03:00",
+    fechaCorta: "21 · 02 · 2027",
+    fechaLarga: "DOMINGO 21 DE FEBRERO DE 2027",
     ciudad: "Buenos Aires, Argentina",
   },
 
@@ -39,17 +39,15 @@ window.CONFIG = {
     saludo: "¡NOS CASAMOS!",
     botonAbrir: "Abrir la invitación",
     pistaScroll: "Deslizá para descubrir",
-    frases: [
-      "Queremos compartir con vos el día en que elegimos quedarnos.",
-      "Hay días que se guardan para siempre. Este es uno de ellos.",
-      "Empezamos una historia nueva y queremos que seas parte.",
-      "El mejor plan nos salió sin planearlo: quedarnos juntos.",
+    frase: [
+    
+      "El mejor plan nos salió sin planearlo: quedarnos juntos."
     ],
   },
 
   /* ---------- CUENTA REGRESIVA ---------- */
   cuenta: {
-    titulo: ["Faltan", "Ya casi", "Cuenta regresiva"],
+    titulo: ["Solo restan"],
     subtitulo: "para nuestro gran día",
     unidades: { dias: "Días", horas: "Horas", minutos: "Minutos", segundos: "Segundos" },
   },
@@ -57,22 +55,22 @@ window.CONFIG = {
   /* ---------- CEREMONIA ---------- */
   ceremonia: {
     etiqueta: "Ceremonia",
-    lugar: "Parroquia San Isidro Labrador",
-    direccion: "Av. del Libertador 16.200",
-    ciudad: "San Isidro",
-    hora: "17:30 hs",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Parroquia+San+Isidro+Labrador+San+Isidro",
+    lugar: "Parroquia Nuestra Señora de la Guardia",
+    direccion: "Constitución 3050",
+    ciudad: "Punta Chica, San Fernando",
+    hora: "12:15 hs",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Parroquia+Nuestra+Se%C3%B1ora+de+la+Guardia%2C+Constituci%C3%B3n+3050%2C+Punta+Chica",
     icono: "anillos",
   },
 
   /* ---------- FIESTA ---------- */
   fiesta: {
     etiqueta: "Fiesta",
-    lugar: "Estancia La Esperanza",
-    direccion: "Ruta 8, km 62",
-    ciudad: "Pilar",
-    hora: "20:30 hs",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Estancia+La+Esperanza+Pilar",
+    texto: "Luego de la ceremonia, los esperamos en",
+    lugar: "Pinotea Eventos",
+    direccion: "Los Cerros 987",
+    ciudad: "Loma Verde, Escobar",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Pinotea+Eventos%2C+Los+Cerros+987%2C+Loma+Verde%2C+Escobar",
     icono: "copas",
   },
 
@@ -81,8 +79,7 @@ window.CONFIG = {
     foto: "assets/photos/foto-01.jpg",
     textos: [
       "Elegimos caminar juntos el resto del camino.",
-      "Lo nuestro no fue casualidad: fue decisión.",
-      "Un sí, dos vidas, todos los días que vienen.",
+
     ],
     firma: "F & C",
   },
@@ -91,15 +88,15 @@ window.CONFIG = {
   historia: {
     etiqueta: "Nuestra historia",
     titulo: [
-      "Todo empezó con una charla que no quería terminar.",
-      "Entre risas, mates y planes sin fecha.",
-      "Un día cualquiera que se volvió el primero de todos.",
+      "Entre risas, mates y planes sin fecha."
     ],
     parrafos: [
-      // En la web se muestran todos; en el PDF se elige uno al azar.
-      "Lo que empezó como una conversación entre amigos se fue transformando en la certeza más linda de nuestras vidas. Compartimos viajes, domingos largos, cafés fríos y una cantidad absurda de series que nunca terminamos.",
-      "Ahora queremos dar el paso más grande: decirnos que sí delante de la gente que queremos. Y ese día no tiene sentido si no estás.",
-      "No nos importa tanto el lugar ni el protocolo: nos importa estar rodeados de las personas que hicieron que llegáramos hasta acá. Vos sos una de ellas.",
+      // En la web y en el PDF se muestran todos, uno debajo del otro.
+      "Un sábado de 2016 comenzamos a hablar... y no paramos más.",
+      "Compartimos bellos momentos y otros más desafiantes, pero siempre juntos.",
+      "Así pasaron días de estudio, de viajes, de mudanzas y hasta la llegada de Rocco!",
+      "Ahora queremos dar un nuevo paso: reafirmar nuestra elección delante de todas las personas que queremos.",
+      "Y vos sos una de ellas, por eso nos encantaría que nos acompañes.",
     ],
     fotoChica: "assets/photos/foto-03.jpg",
     fotoGrande: "assets/photos/foto-07.jpg",
@@ -157,13 +154,20 @@ window.CONFIG = {
     ],
   },
 
+  /* ---------- INVITADO DE HONOR ---------- */
+  invitado: {
+    etiqueta: "Invitado de honor",
+    nombre: "Rocco",
+    texto: "Después de tantos viajes, mudanzas y días compartidos, Rocco ya es parte de la familia. Por eso, aunque no use corbata, nos acompaña como nuestro invitado de honor.",
+    foto: "assets/photos/foto-03.jpg",
+  },
+
   /* ---------- REGALOS ---------- */
   regalos: {
     etiqueta: "Regalos",
     titulo: "Tu presencia es el mejor regalo",
     texto: [
-      "Si además querés ayudarnos a empezar esta nueva etapa, te dejamos nuestros datos. Cualquier gesto, pequeño o grande, lo vamos a guardar con muchísimo amor.",
-      "Lo más importante es que estés. Pero si querés sumarte a nuestro proyecto de casa, acá van los datos.",
+      "Si aún así querés hacernos un presente, podés ayudarnos a concretar la luna de miel.",
     ],
     titular: "Fernando & Camila",
     banco: "Banco Galicia",
@@ -192,7 +196,7 @@ window.CONFIG = {
       "Nos ayudaría muchísimo saber con quién contamos. Confirmá tu asistencia antes de la fecha límite, una respuesta por persona.",
       "Cada lugar lo pensamos con cariño. Confirmá antes de la fecha límite para que podamos organizar todo.",
     ],
-    fechaLimite: "1 de noviembre de 2027",
+    fechaLimite: "1 de febrero de 2027",
     boton: "Confirmar asistencia",
     link: "#", // ← Pegá acá el link de tu formulario de RSVP
     calendario: "Agendar en Google Calendar",

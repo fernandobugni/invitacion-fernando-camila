@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fernando &amp; Camila — ¡Nos casamos!</title>
-  <meta name="description" content="Invitación a la boda de Fernando y Camila. Sábado 20 de noviembre de 2027.">
+  <meta name="description" content="Invitación a la boda de Fernando y Camila. Domingo 21 de febrero de 2027.">
   <meta name="theme-color" content="#f7f3ea">
   <link rel="preload" href="assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
@@ -87,7 +87,7 @@
         <span class="amp" aria-hidden="true">&amp;</span>
         <span id="intro-nombre-b">Camila</span>
       </p>
-      <p class="intro__date" id="intro-fecha">SÁBADO 20 DE NOVIEMBRE DE 2027</p>
+      <p class="intro__date" id="intro-fecha">DOMINGO 21 DE FEBRERO DE 2027</p>
       <button class="btn" id="btn-abrir" type="button">
         <span id="intro-boton">Abrir la invitación</span>
         <svg class="icon" aria-hidden="true"><use href="#i-flecha"/></svg>
@@ -111,28 +111,13 @@
           <span class="hero__amp" aria-hidden="true">&amp;</span>
           <span class="hero__name" data-split id="hero-nombre-b">Camila</span>
         </h1>
-        <p class="hero__date" id="hero-fecha">SÁBADO 20 DE NOVIEMBRE DE 2027</p>
+        <p class="hero__date" id="hero-fecha">DOMINGO 21 DE FEBRERO DE 2027</p>
         <p class="hero__frase" id="hero-frase"></p>
       </div>
 
-      <a class="hero__scroll" href="#cuenta">
+      <a class="hero__scroll" href="#ceremonia">
         <span id="hero-scroll-texto">Deslizá para descubrir</span>
       </a>
-    </section>
-
-    <!-- ================= CUENTA REGRESIVA ================= -->
-    <section class="countdown" id="cuenta">
-      <div class="countdown__inner">
-        <p class="countdown__date" id="cuenta-fecha"></p>
-        <p class="countdown__title" id="cuenta-titulo">Faltan</p>
-        <div class="countdown__grid" id="countdown" aria-live="off">
-          <div class="cd"><span class="cd__num" id="cd-dias">000</span><span class="cd__label" id="cd-l-dias">Días</span></div>
-          <div class="cd"><span class="cd__num" id="cd-horas">00</span><span class="cd__label" id="cd-l-horas">Horas</span></div>
-          <div class="cd"><span class="cd__num" id="cd-minutos">00</span><span class="cd__label" id="cd-l-minutos">Minutos</span></div>
-          <div class="cd"><span class="cd__num" id="cd-segundos">00</span><span class="cd__label" id="cd-l-segundos">Segundos</span></div>
-        </div>
-        <p class="countdown__sub" id="cuenta-sub">para nuestro gran día</p>
-      </div>
     </section>
 
     <!-- ================= CEREMONIA Y FIESTA ================= -->
@@ -153,9 +138,9 @@
       <article class="event" data-reveal style="--d: 120ms">
         <div class="event__icon"><svg class="icon" aria-hidden="true"><use href="#i-copas"/></svg></div>
         <p class="eyebrow" id="fiesta-etiqueta">Fiesta</p>
+        <p class="event__lead" id="fiesta-texto"></p>
         <h2 class="event__place" id="fiesta-lugar"></h2>
         <p class="event__addr"><span id="fiesta-dir"></span><br><span id="fiesta-ciudad"></span></p>
-        <p class="event__time" id="fiesta-hora"></p>
         <a class="btn btn--small" id="fiesta-mapa" href="#" target="_blank" rel="noopener">
           Cómo llegar <svg class="icon" aria-hidden="true"><use href="#i-flecha"/></svg>
         </a>
@@ -204,39 +189,15 @@
       <div class="marquee" id="marquee"></div>
     </section>
 
-    <!-- ================= PLAYLIST ================= -->
-    <section class="band section" id="playlist">
-      <div class="band__inner" data-reveal>
-        <div class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-        <p class="eyebrow" id="playlist-etiqueta">La música</p>
-        <h2 class="section__title" id="playlist-titulo"></h2>
-        <p class="section__text" id="playlist-texto"></p>
-        <a class="btn" id="playlist-link" href="#" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-musica"/></svg>
-          <span id="playlist-boton">Pedir una canción</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= DRESS CODE ================= -->
-    <section class="dress section" id="dresscode">
-      <div class="dress__copy" data-reveal>
-        <p class="eyebrow" id="dress-etiqueta">Dress code</p>
-        <h2 class="section__title" id="dress-titulo"></h2>
-        <p class="section__text" id="dress-texto"></p>
-      </div>
-      <div class="dress__palette" data-reveal="right" style="--d: 120ms">
-        <div class="palette" id="palette"></div>
-        <p class="palette__nota" id="palette-nota"></p>
-      </div>
-    </section>
-
-    <!-- ================= ADULTOS ================= -->
-    <section class="adults section" id="adultos">
-      <div class="adults__inner" data-reveal>
-        <div class="event__icon"><svg class="icon" aria-hidden="true"><use href="#i-corazon"/></svg></div>
-        <h2 class="section__title section__title--sm" id="adultos-titulo"></h2>
-        <p class="section__text" id="adultos-texto"></p>
+    <!-- ================= INVITADO DE HONOR ================= -->
+    <section class="honor section" id="rocco">
+      <div class="honor__inner" data-reveal>
+        <p class="eyebrow" id="honor-etiqueta">Invitado de honor</p>
+        <h2 class="section__title" id="honor-nombre"></h2>
+        <p class="section__text honor__text" id="honor-texto"></p>
+        <figure class="honor__photo">
+          <img id="honor-foto" src="assets/photos/foto-03.jpg" alt="Rocco">
+        </figure>
       </div>
     </section>
 
@@ -292,25 +253,6 @@
       </div>
     </section>
 
-    <!-- ================= LOGÍSTICA ================= -->
-    <section class="info section" id="logistica">
-      <div class="info-grid">
-        <article class="info-card" data-reveal>
-          <div class="info-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-colectivo"/></svg></div>
-          <p class="eyebrow" id="transporte-etiqueta">Transporte</p>
-          <h2 class="section__title" id="transporte-titulo"></h2>
-          <p class="section__text" id="transporte-texto"></p>
-        </article>
-        <article class="info-card" data-reveal style="--d: 120ms">
-          <div class="info-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cama"/></svg></div>
-          <p class="eyebrow" id="hospedaje-etiqueta">Dónde dormir</p>
-          <h2 class="section__title" id="hospedaje-titulo"></h2>
-          <p class="section__text" id="hospedaje-texto"></p>
-          <ul class="info-list" id="hospedaje-lista"></ul>
-        </article>
-      </div>
-    </section>
-
     <!-- ================= CIERRE ================= -->
     <footer class="footer" id="cierre">
       <div class="footer__monogram" data-reveal>F <span>&amp;</span> C</div>
@@ -318,6 +260,21 @@
       <p class="footer__firma" id="cierre-firma"></p>
       <p class="footer__date" id="cierre-fecha"></p>
     </footer>
+
+    <!-- ================= CUENTA REGRESIVA ================= -->
+    <section class="countdown" id="cuenta">
+      <div class="countdown__inner">
+        <p class="countdown__date" id="cuenta-fecha"></p>
+        <p class="countdown__title" id="cuenta-titulo">Faltan</p>
+        <div class="countdown__grid" id="countdown" aria-live="off">
+          <div class="cd"><span class="cd__num" id="cd-dias">000</span><span class="cd__label" id="cd-l-dias">Días</span></div>
+          <div class="cd"><span class="cd__num" id="cd-horas">00</span><span class="cd__label" id="cd-l-horas">Horas</span></div>
+          <div class="cd"><span class="cd__num" id="cd-minutos">00</span><span class="cd__label" id="cd-l-minutos">Minutos</span></div>
+          <div class="cd"><span class="cd__num" id="cd-segundos">00</span><span class="cd__label" id="cd-l-segundos">Segundos</span></div>
+        </div>
+        <p class="countdown__sub" id="cuenta-sub">para nuestro gran día</p>
+      </div>
+    </section>
 
   </main>
 

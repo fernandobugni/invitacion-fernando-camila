@@ -50,7 +50,8 @@
     text(`#${prefix}-lugar`, data.lugar);
     text(`#${prefix}-dir`, data.direccion);
     text(`#${prefix}-ciudad`, data.ciudad);
-    text(`#${prefix}-hora`, data.hora);
+    if (data.texto) text(`#${prefix}-texto`, data.texto);
+    if (data.hora) text(`#${prefix}-hora`, data.hora);
     const link = $(`#${prefix}-mapa`);
     if (link && data.mapa) link.href = data.mapa;
   };
@@ -211,6 +212,18 @@
   /* ---------- adultos ---------- */
   text("#adultos-titulo", cfg.adultos.titulo);
   text("#adultos-texto", cfg.adultos.texto);
+
+  /* ---------- invitado de honor ---------- */
+  if (cfg.invitado) {
+    text("#honor-etiqueta", cfg.invitado.etiqueta);
+    text("#honor-nombre", cfg.invitado.nombre);
+    text("#honor-texto", cfg.invitado.texto);
+    const honorFoto = $("#honor-foto");
+    if (honorFoto) {
+      honorFoto.src = cfg.invitado.foto;
+      honorFoto.alt = `${cfg.invitado.nombre}, nuestro invitado de honor`;
+    }
+  }
 
   /* ---------- regalos ---------- */
   text("#regalos-titulo", cfg.regalos.titulo);

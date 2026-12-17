@@ -2,10 +2,11 @@
 /**
  * Genera la música de fondo de la invitación (48 s, estéreo, 44.1 kHz).
  *
- * Es una pieza instrumental alegre y luminosa en Re mayor, a 110 BPM:
- * arpegio de cuerdas pulsadas (estilo ukelele/harpa), melodía de campanillas,
- * bajo cálido, colchón de cuerdas y percusión suave (bombo, palmas, shaker).
- * Dura exactamente 22 compases de 4/4 (48 s) para que el loop sea perfecto.
+ * Es una pieza instrumental original de clima acústico y cálido en Sol mayor,
+ * a 80 BPM: guitarra acústica punteada (Karplus-Strong), melodía suave de
+ * piano/teclas, bajo redondo, colchón de cuerdas y percusión liviana
+ * (bombo, shaker y palmas muy suaves).
+ * Dura exactamente 16 compases de 4/4 (48 s) para que el loop sea perfecto.
  *
  * Escribe un WAV temporal y lo codifica a MP3 con ffmpeg.
  *
@@ -25,10 +26,10 @@ const TMP_WAV = path.join(ROOT, "build", "audio", "ambiente.wav");
 const SR = 44100;
 const DURATION = 48;
 const TOTAL = SR * DURATION;
-const BPM = 110;
+const BPM = 80;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
-const BARS = 22; // 22 compases * 2.1818 s = 48 s exactos
+const BARS = 16; // 16 compases * 3 s = 48 s exactos
 
 const dryL = new Float32Array(TOTAL);
 const dryR = new Float32Array(TOTAL);
@@ -99,6 +100,34 @@ function addPluck(tStart, midi, gain, pan, dur = 1.15) {
     const tail = i > len - fade ? (len - i) / fade : 1;
     const attack = i < 40 ? i / 40 : 1;
     mixStereo(start, i, out * gain * attack * tail, gl, gr, 0.55);
+  }
+}
+
+/* Teclado cálido (tipo piano eléctrico suave) para la melodía */
+function addKeys(tStart, midi, gain, pan, dur = 1.8) {
+  const f = midiToHz(midi);
+  const partials = [
+    { ratio: 1, amp: 1, decay: 1.5 },
+    { ratio: 2.0, amp: 0.24, decay: 2.6 },
+    { ratio: 3.0, amp: 0.08, decay: 4.0 },
+    { ratio: 4.02, amp: 0.03, decay: 5.8 },
+  ];
+  const [gl, gr] = panGains(pan);
+  const start = Math.round(tStart * SR);
+  const len = Math.floor(dur * SR);
+  const fade = Math.floor(0.12 * SR);
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SR;
+    const attack = Math.min(1, t / 0.014);
+    let s = 0;
+    for (const p of partials) {
+      if (f * p.ratio > 12000) continue;
+      s += p.amp * Math.sin(2 * Math.PI * f * p.ratio * t) * Math.exp(-t * p.decay);
+    }
+    const trem = 0.94 + 0.06 * Math.sin(2 * Math.PI * 4.6 * t);
+    const tail = i > len - fade ? (len - i) / fade : 1;
+    mixStereo(start, i, s * attack * trem * tail * gain, gl, gr, 0.7);
   }
 }
 
@@ -237,24 +266,24 @@ function addShaker(tStart, gain, pan) {
 /* ---------- arreglo ---------- */
 
 const progression = [
-  { root: 38, fifth: 45, voicing: [62, 66, 69, 74], pad: [50, 57, 62, 66] }, // D
-  { root: 45, fifth: 52, voicing: [61, 64, 69, 73], pad: [52, 57, 61, 64] }, // A
-  { root: 47, fifth: 54, voicing: [62, 66, 71, 74], pad: [54, 59, 62, 66] }, // Bm
-  { root: 43, fifth: 50, voicing: [62, 67, 71, 74], pad: [55, 59, 62, 67] }, // G
+  { root: 43, fifth: 50, voicing: [55, 59, 62, 67], pad: [55, 59, 62, 67] }, // G
+  { root: 42, fifth: 50, voicing: [57, 62, 66, 69], pad: [54, 57, 62, 66] }, // D/F#
+  { root: 40, fifth: 47, voicing: [55, 59, 64, 67], pad: [52, 55, 59, 64] }, // Em
+  { root: 36, fifth: 43, voicing: [55, 60, 64, 67], pad: [48, 55, 60, 64] }, // C
 ];
 
 const phraseA = [
-  [[69, 0, 1], [74, 1, 1], [78, 2, 0.5], [76, 2.5, 0.5], [74, 3, 1]],
-  [[76, 0, 1], [73, 1, 1], [69, 2, 0.5], [71, 2.5, 0.5], [73, 3, 1]],
-  [[74, 0, 1], [78, 1, 1], [76, 2, 0.5], [74, 2.5, 0.5], [71, 3, 1]],
-  [[69, 0, 1], [71, 1, 1], [74, 2, 2]],
+  [[74, 0, 1.5], [76, 1.5, 0.5], [74, 2, 1], [71, 3, 1]],
+  [[69, 0, 1.5], [71, 1.5, 0.5], [69, 2, 2]],
+  [[71, 0, 1], [74, 1, 1], [76, 2, 1.5], [74, 3.5, 0.5]],
+  [[72, 0, 1.5], [71, 1.5, 0.5], [69, 2, 2]],
 ];
 
 const phraseB = [
-  [[78, 0, 1], [81, 1, 1], [78, 2, 0.5], [76, 2.5, 0.5], [74, 3, 1]],
-  [[76, 0, 1], [81, 1, 1], [76, 2, 0.5], [73, 2.5, 0.5], [69, 3, 1]],
-  [[74, 0, 1], [78, 1, 1], [81, 2, 0.5], [83, 2.5, 0.5], [78, 3, 1]],
-  [[79, 0, 1], [78, 1, 0.5], [76, 1.5, 0.5], [74, 2, 2]],
+  [[71, 0, 1], [74, 1, 1], [79, 2, 1.5], [78, 3.5, 0.5]],
+  [[78, 0, 1], [76, 1, 1], [74, 2, 2]],
+  [[76, 0, 0.5], [74, 0.5, 0.5], [71, 1, 1], [74, 2, 1], [76, 3, 1]],
+  [[74, 0, 1.5], [72, 1.5, 0.5], [71, 2, 2]],
 ];
 
 const arpA = [0, 1, 2, 3, 2, 1, 2, 3];
@@ -265,66 +294,74 @@ const barTime = (bar) => bar * BAR;
 for (let bar = 0; bar < BARS; bar++) {
   const tBar = barTime(bar);
   const isIntro = bar < 2;
+  const isOutro = bar >= 14;
   const cycle = bar < 2 ? -1 : Math.floor((bar - 2) / 4);
   const pos = bar < 2 ? bar % 4 : (bar - 2) % 4;
-  const chord = progression[pos];
+  const chord = progression[isOutro ? (bar - 14) : pos];
 
   /* --- pad de cuerdas --- */
-  addPad(tBar, chord.pad, 0.032);
+  addPad(tBar, chord.pad, 0.036);
 
-  /* --- arpegio de cuerdas (8 corcheas) --- */
+  /* --- guitarra acústica punteada (8 corcheas) --- */
   const pattern = bar % 2 === 0 ? arpA : arpB;
   for (let step = 0; step < 8; step++) {
     const onBeat = step % 2 === 0;
     const note = chord.voicing[pattern[step]];
-    const t = tBar + step * (BEAT / 2) + (rng() - 0.5) * 0.012;
-    const vel = (onBeat ? 0.155 : 0.105) * (0.9 + rng() * 0.2);
-    addPluck(t, note, vel, (step % 2 === 0 ? -0.25 : 0.25) + (rng() - 0.5) * 0.1);
+    const t = tBar + step * (BEAT / 2) + (rng() - 0.5) * 0.014;
+    const vel = (onBeat ? 0.175 : 0.115) * (0.9 + rng() * 0.2);
+    addPluck(t, note, vel, (step % 2 === 0 ? -0.22 : 0.22) + (rng() - 0.5) * 0.1, 1.6);
   }
 
   /* --- bajo --- */
-  if (!isIntro) {
-    addBass(tBar, chord.root, BEAT * 1.0, 0.34);
-    addBass(tBar + BEAT * 2, chord.root, BEAT * 1.0, 0.3);
-    addBass(tBar + BEAT * 3.5, chord.fifth, BEAT * 0.45, 0.24);
+  if (!isIntro && !isOutro) {
+    addBass(tBar, chord.root, BEAT * 1.4, 0.32);
+    addBass(tBar + BEAT * 2.5, chord.root, BEAT * 0.9, 0.26);
+    addBass(tBar + BEAT * 3.5, chord.fifth, BEAT * 0.45, 0.2);
   } else if (bar === 1) {
-    addBass(tBar, chord.root, BEAT * 1.5, 0.26);
-    addBass(tBar + BEAT * 2, chord.root, BEAT * 1.5, 0.26);
+    addBass(tBar, chord.root, BEAT * 1.6, 0.24);
+    addBass(tBar + BEAT * 2, chord.root, BEAT * 1.6, 0.24);
+  } else if (isOutro) {
+    addBass(tBar, chord.root, BEAT * 2.6, 0.24);
   }
 
-  /* --- percusión --- */
-  if (bar === 1) {
+  /* --- percusión liviana --- */
+  if (bar === 1 || isOutro) {
     for (let s = 0; s < 8; s++) {
-      addShaker(tBar + s * (BEAT / 2), s % 2 === 1 ? 0.045 : 0.022, s % 2 ? 0.3 : -0.3);
+      addShaker(tBar + s * (BEAT / 2), s % 2 === 1 ? 0.04 : 0.018, s % 2 ? 0.3 : -0.3);
     }
   }
-  if (!isIntro) {
-    addKick(tBar, 0.29);
-    addKick(tBar + BEAT * 2, 0.25);
+  if (!isIntro && !isOutro) {
+    addKick(tBar, 0.22);
+    addKick(tBar + BEAT * 2.5, 0.17);
     for (let s = 0; s < 8; s++) {
-      addShaker(tBar + s * (BEAT / 2), s % 2 === 1 ? 0.055 : 0.026, s % 2 ? 0.3 : -0.3);
+      addShaker(tBar + s * (BEAT / 2), s % 2 === 1 ? 0.05 : 0.022, s % 2 ? 0.3 : -0.3);
     }
     if (cycle >= 1) {
-      addClap(tBar + BEAT, 0.105, -0.15);
-      addClap(tBar + BEAT * 3, 0.105, 0.15);
+      addClap(tBar + BEAT, 0.07, -0.15);
+      addClap(tBar + BEAT * 3, 0.07, 0.15);
     }
   }
 
-  /* --- melodía de campanillas --- */
-  if (!isIntro) {
+  /* --- melodía cálida de teclado --- */
+  if (!isIntro && !isOutro) {
     const phrase = cycle % 2 === 0 ? phraseA : phraseB;
     for (const [midi, beat, beats] of phrase[pos]) {
-      const ring = Math.max(0.65, beats * BEAT * 1.7);
-      const pan = (midi - 74) / 28; // leve paneo según la altura
-      addBell(tBar + beat * BEAT, midi, 0.105, Math.max(-0.45, Math.min(0.45, pan)), ring);
+      const hold = Math.max(1.1, beats * BEAT * 1.5);
+      const pan = (midi - 74) / 26; // leve paneo según la altura
+      addKeys(tBar + beat * BEAT, midi, 0.12, Math.max(-0.4, Math.min(0.4, pan)), hold);
     }
   }
 
-  /* --- destellos de campana al final de algunas frases --- */
-  if (bar === 1 || bar === 9 || bar === 17 || bar === 21) {
-    const notes = bar === 21 ? [74, 78, 81, 86] : [74, 78, 81, 86];
+  /* --- destellos suaves de campana al final de algunas frases --- */
+  if (bar === 1 || bar === 9 || bar === 13) {
+    const notes = [74, 79, 83, 86];
     notes.forEach((midi, n) => {
-      addBell(tBar + BEAT * 3 + n * (BEAT / 4), midi, 0.06, n % 2 ? 0.4 : -0.4, 0.9);
+      addBell(tBar + BEAT * 3 + n * (BEAT / 4), midi, 0.035, n % 2 ? 0.4 : -0.4, 1.1);
+    });
+  }
+  if (bar === 15) {
+    [[71, 0], [74, 0.75], [79, 1.5]].forEach(([midi, beat]) => {
+      addKeys(tBar + beat * BEAT, midi, 0.085, 0.1, 1.6);
     });
   }
 }

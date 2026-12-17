@@ -68,7 +68,7 @@
       </h1>
       <p class="cover__saludo" id="c-saludo">¡NOS CASAMOS!</p>
       <span class="cover__rule"></span>
-      <p class="cover__date" id="c-fecha">SÁBADO 20 DE NOVIEMBRE DE 2027</p>
+      <p class="cover__date" id="c-fecha">DOMINGO 21 DE FEBRERO DE 2027</p>
       <p class="cover__frase" id="c-frase"></p>
     </div>
     <p class="cover__foot" id="c-ciudad">Buenos Aires, Argentina</p>
@@ -82,12 +82,12 @@
       <h2 class="display" id="i-titulo">Queremos compartir nuestro gran día con vos.</h2>
       <div class="intro-grid">
         <div class="intro-copy">
-          <p class="body-text" id="i-texto"></p>
+          <div class="body-text" id="i-texto"></div>
           <div class="date-card">
             <span class="date-card__month" id="i-mes">NOV</span>
-            <span class="date-card__day" id="i-dia">20</span>
+            <span class="date-card__day" id="i-dia">21</span>
             <span class="date-card__year" id="i-anio">2027</span>
-            <span class="date-card__time" id="i-hora">17:30 hs</span>
+            <span class="date-card__time" id="i-hora">12:15 hs</span>
           </div>
           <p class="quote-small" id="i-cita"></p>
         </div>
@@ -126,9 +126,9 @@
         <article class="event-col">
           <div class="event-icon"><svg class="icon"><use href="#i-copas"/></svg></div>
           <p class="kicker" id="e2-etiqueta">Fiesta</p>
+          <p class="event-lead" id="e2-texto"></p>
           <h3 class="event-place" id="e2-lugar"></h3>
           <p class="event-addr"><span id="e2-dir"></span><br><span id="e2-ciudad"></span></p>
-          <p class="event-time" id="e2-hora"></p>
           <a class="maplink" id="e2-mapa" href="#">
             <svg class="icon"><use href="#i-flecha"/></svg>
             <span>Cómo llegar</span>
@@ -164,28 +164,15 @@
     <footer class="pfoot"><span id="pf-3">F &amp; C</span><span>04</span></footer>
   </section>
 
-  <!-- ================= 5. DRESS CODE + ADULTOS ================= -->
-  <section class="page page--dress">
-    <div class="page__inner">
-      <div class="dress-grid">
-        <div class="dress-copy">
-          <p class="kicker" id="d-etiqueta">Dress code</p>
-          <h2 class="display display--sm" id="d-titulo"></h2>
-          <p class="body-text" id="d-texto"></p>
-        </div>
-        <div class="palette-wrap">
-          <div class="palette" id="d-palette"></div>
-          <p class="palette-note" id="d-paleta-nota"></p>
-        </div>
-      </div>
-
-      <div class="adults-box">
-        <div class="event-icon event-icon--sm"><svg class="icon"><use href="#i-corazon"/></svg></div>
-        <h3 id="d-adultos-titulo"></h3>
-        <p class="body-text" id="d-adultos-texto"></p>
-      </div>
-
-      <p class="closing-line" id="d-cierre"></p>
+  <!-- ================= 5. INVITADO DE HONOR ================= -->
+  <section class="page page--honor">
+    <div class="page__inner page__inner--honor">
+      <p class="kicker" id="h-etiqueta">Invitado de honor</p>
+      <h2 class="display display--sm" id="h-nombre"></h2>
+      <p class="body-text body-text--center" id="h-texto"></p>
+      <figure class="honor-photo">
+        <img id="h-foto" src="assets/photos/foto-03.jpg" alt="Rocco">
+      </figure>
     </div>
     <footer class="pfoot"><span id="pf-4">F &amp; C</span><span>05</span></footer>
   </section>
@@ -217,13 +204,6 @@
           <p class="body-text" id="r-ig-texto"></p>
           <span class="hashtag" id="r-hashtag"></span>
         </div>
-        <div class="dj-block">
-          <div class="event-icon event-icon--sm"><svg class="icon"><use href="#i-musica"/></svg></div>
-          <p class="kicker" id="r-dj-etiqueta">La música</p>
-          <h3 id="r-dj-titulo"></h3>
-          <p class="body-text" id="r-dj-texto"></p>
-          <a class="dj-link" id="r-dj-link" href="#"><span id="r-dj-boton"></span> <span class="arrow">→</span></a>
-        </div>
       </div>
     </div>
     <footer class="pfoot"><span id="pf-5">F &amp; C</span><span>06</span></footer>
@@ -246,20 +226,6 @@
         <svg class="icon"><use href="#i-calendario"/></svg>
         <span id="s-cal-texto">Agendar en Google Calendar</span>
       </a>
-
-      <div class="rsvp-rule"></div>
-
-      <div class="logistics">
-        <div class="logistics-col">
-          <div class="logistics-title"><svg class="icon"><use href="#i-colectivo"/></svg><span id="s-transporte-etiqueta"></span></div>
-          <p id="s-transporte-texto"></p>
-        </div>
-        <div class="logistics-col">
-          <div class="logistics-title"><svg class="icon"><use href="#i-cama"/></svg><span id="s-hospedaje-etiqueta"></span></div>
-          <p id="s-hospedaje-texto"></p>
-          <ul class="hotel-list" id="s-hoteles"></ul>
-        </div>
-      </div>
     </div>
     <footer class="pfoot pfoot--light"><span id="pf-6">F &amp; C</span><span>07</span></footer>
   </section>
