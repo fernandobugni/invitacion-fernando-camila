@@ -42,7 +42,15 @@
 
   /* ---------- página 2: el gran día ---------- */
   text("#i-titulo", cfg.historia.titulo);
-  text("#i-texto", cfg.historia.parrafos);
+  const iTexto = $("#i-texto");
+  if (iTexto) {
+    iTexto.innerHTML = "";
+    (cfg.historia.parrafos || []).forEach((parrafo) => {
+      const p = document.createElement("p");
+      p.textContent = parrafo;
+      iTexto.appendChild(p);
+    });
+  }
   text("#i-cita", cfg.portada.frases);
 
   const dateParts = cfg.evento.fechaISO.slice(0, 10).split("-");
@@ -69,7 +77,8 @@
     text(`#${prefix}-lugar`, data.lugar);
     text(`#${prefix}-dir`, data.direccion);
     text(`#${prefix}-ciudad`, data.ciudad);
-    text(`#${prefix}-hora`, data.hora);
+    if (data.texto) text(`#${prefix}-texto`, data.texto);
+    if (data.hora) text(`#${prefix}-hora`, data.hora);
     const link = $(`#${prefix}-mapa`);
     if (link && data.mapa) link.href = data.mapa;
   };
@@ -109,6 +118,18 @@
       dot.title = color;
       palette.appendChild(dot);
     });
+  }
+
+  /* ---------- página 5: invitado de honor ---------- */
+  if (cfg.invitado) {
+    text("#h-etiqueta", cfg.invitado.etiqueta);
+    text("#h-nombre", cfg.invitado.nombre);
+    text("#h-texto", cfg.invitado.texto);
+    const honorFoto = $("#h-foto");
+    if (honorFoto) {
+      honorFoto.src = cfg.invitado.foto;
+      honorFoto.alt = `${cfg.invitado.nombre}, nuestro invitado de honor`;
+    }
   }
 
   /* ---------- página 6: regalos + instagram ---------- */

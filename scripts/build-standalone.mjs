@@ -81,6 +81,7 @@ window.__INLINE_ASSETS__ = ${JSON.stringify(assetMap)};
     cfg.historia.fotoGrande = fix(cfg.historia.fotoGrande);
     cfg.historia.fotoChica = fix(cfg.historia.fotoChica);
   }
+  if (cfg.invitado && cfg.invitado.foto) cfg.invitado.foto = fix(cfg.invitado.foto);
   if (cfg.cita) cfg.cita.foto = fix(cfg.cita.foto);
   if (cfg.cierre && cfg.cierre.foto) cfg.cierre.foto = fix(cfg.cierre.foto);
   if (cfg.audio) cfg.audio.src = fix(cfg.audio.src);
