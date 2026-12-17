@@ -1,14 +1,13 @@
 {
-  "pageHeight": 10025,
+  "pageHeight": 8966,
   "viewport": 1920,
   "width": 1080,
-  "maxScroll": 8105,
+  "maxScroll": 7046,
   "positions": [
     0,
     1920,
     3840,
     5760,
-    7680,
-    8105
+    7046
   ]
 }
