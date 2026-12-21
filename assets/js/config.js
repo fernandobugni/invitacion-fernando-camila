@@ -98,7 +98,7 @@ window.CONFIG = {
       "Ahora queremos dar un nuevo paso: reafirmar nuestra elección delante de todas las personas que queremos.",
       "Y vos sos una de ellas, por eso nos encantaría que nos acompañes.",
     ],
-    fotoChica: "assets/photos/foto-03.jpg",
+    fotoChica: "assets/photos/rocco1.jpeg",
     fotoGrande: "assets/photos/foto-07.jpg",
   },
 
@@ -159,7 +159,7 @@ window.CONFIG = {
     etiqueta: "Invitado de honor",
     nombre: "Rocco",
     texto: "Después de tantos viajes, mudanzas y días compartidos, Rocco ya es parte de la familia. Por eso, aunque no use corbata, nos acompaña como nuestro invitado de honor.",
-    foto: "assets/photos/foto-03.jpg",
+    foto: "assets/photos/rocco2.jpeg",
   },
 
   /* ---------- REGALOS ---------- */
@@ -169,10 +169,11 @@ window.CONFIG = {
     texto: [
       "Si aún así querés hacernos un presente, podés ayudarnos a concretar la luna de miel.",
     ],
-    titular: "Fernando & Camila",
-    banco: "Banco Galicia",
-    alias: "boda.fernando.camila",
-    cbu: "0000000000000000000000",
+    nombre: "Fernando Ignacio Bugni",
+    alias: "caldo.sabe.cinco.mp",
+    cvu: "0000003100038005664077",
+    mpTexto: "Transferime con Mercado Pago desde este link:",
+    mpLink: "https://mpago.la/2Bj7hGm",
     copiar: "Copiar alias",
     copiado: "¡Copiado!",
   },
@@ -198,7 +199,7 @@ window.CONFIG = {
     ],
     fechaLimite: "1 de febrero de 2027",
     boton: "Confirmar asistencia",
-    link: "#", // ← Pegá acá el link de tu formulario de RSVP
+    link: "https://docs.google.com/forms/d/e/1FAIpQLSeyF8ZAK1J-5pcFMWW1PZyWiNz-t3XPI_BsrgBVROlKy9mQYw/viewform?usp=header", // ← Pegá acá el link de tu formulario de RSVP
     calendario: "Agendar en Google Calendar",
   },
 

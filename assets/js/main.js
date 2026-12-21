@@ -229,9 +229,14 @@
   text("#regalos-titulo", cfg.regalos.titulo);
   text("#regalos-texto", cfg.regalos.texto);
   text("#regalos-alias", cfg.regalos.alias);
-  text("#regalos-titular", cfg.regalos.titular);
-  text("#regalos-banco", cfg.regalos.banco);
-  text("#regalos-cbu", cfg.regalos.cbu);
+  text("#regalos-nombre", cfg.regalos.nombre);
+  text("#regalos-cvu", cfg.regalos.cvu);
+  text("#regalos-mp-texto", cfg.regalos.mpTexto);
+  const mpLink = $("#regalos-mp");
+  if (mpLink && cfg.regalos.mpLink) {
+    mpLink.href = cfg.regalos.mpLink;
+    mpLink.textContent = cfg.regalos.mpLink;
+  }
   text("#btn-copiar-texto", cfg.regalos.copiar);
 
   const toast = (message) => {
@@ -290,13 +295,6 @@
       }, 2200);
     });
   }
-
-  /* ---------- instagram ---------- */
-  text("#ig-user", cfg.instagram.usuario);
-  text("#ig-texto", cfg.instagram.texto);
-  text("#ig-hashtag", cfg.instagram.hashtag);
-  const igLink = $("#ig-link");
-  if (igLink && cfg.instagram.url) igLink.href = cfg.instagram.url;
 
   /* ---------- links externos con placeholder ---------- */
   const setExternalLink = (el, href, message) => {
