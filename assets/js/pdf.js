@@ -132,7 +132,7 @@
     }
   }
 
-  /* ---------- página 6: regalos + instagram ---------- */
+  /* ---------- página 6: regalos ---------- */
   text("#r-titulo", cfg.regalos.titulo);
   text("#r-texto", cfg.regalos.texto);
   text("#r-alias", cfg.regalos.alias);
@@ -144,12 +144,6 @@
     rMpLink.href = cfg.regalos.mpLink;
     rMpLink.textContent = cfg.regalos.mpLink;
   }
-
-  text("#r-ig-user", cfg.instagram.usuario);
-  text("#r-ig-texto", cfg.instagram.texto);
-  text("#r-hashtag", cfg.instagram.hashtag);
-  const igLink = $("#r-ig-link");
-  if (igLink && cfg.instagram.url) igLink.href = cfg.instagram.url;
 
   text("#r-dj-titulo", cfg.playlist.titulo);
   text("#r-dj-texto", cfg.playlist.texto);
