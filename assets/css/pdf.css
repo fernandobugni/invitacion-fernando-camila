@@ -708,6 +708,18 @@ p { margin: 0; }
   word-break: break-word;
 }
 
+.gift-mp {
+  margin-top: 6mm;
+  font-size: 7.5pt;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+
+.gift-mp a {
+  color: var(--salvia-oscura);
+  text-decoration: underline;
+}
+
 .bottom-grid {
   display: grid;
   grid-template-columns: 1fr;

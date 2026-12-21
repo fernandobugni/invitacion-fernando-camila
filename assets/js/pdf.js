@@ -136,9 +136,14 @@
   text("#r-titulo", cfg.regalos.titulo);
   text("#r-texto", cfg.regalos.texto);
   text("#r-alias", cfg.regalos.alias);
-  text("#r-titular", cfg.regalos.titular);
-  text("#r-banco", cfg.regalos.banco);
-  text("#r-cbu", cfg.regalos.cbu);
+  text("#r-nombre", cfg.regalos.nombre);
+  text("#r-cvu", cfg.regalos.cvu);
+  text("#r-mp-texto", cfg.regalos.mpTexto);
+  const rMpLink = $("#r-mp-link");
+  if (rMpLink && cfg.regalos.mpLink) {
+    rMpLink.href = cfg.regalos.mpLink;
+    rMpLink.textContent = cfg.regalos.mpLink;
+  }
 
   text("#r-ig-user", cfg.instagram.usuario);
   text("#r-ig-texto", cfg.instagram.texto);
