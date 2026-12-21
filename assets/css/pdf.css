@@ -613,7 +613,7 @@ p { margin: 0; }
 }
 
 /* ============================================================
-   PÁGINA 6 — REGALOS + INSTAGRAM
+   PÁGINA 6 — REGALOS
    ============================================================ */
 
 .page--honor .page__inner { align-items: center; text-align: center; }
@@ -718,39 +718,6 @@ p { margin: 0; }
 .gift-mp a {
   color: var(--salvia-oscura);
   text-decoration: underline;
-}
-
-.bottom-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14mm;
-  margin-top: auto;
-  padding-top: 9mm;
-  border-top: 1px solid rgba(169, 179, 154, 0.4);
-}
-
-.ig-user {
-  display: inline-block;
-  margin-top: 3mm;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 21pt;
-  line-height: 1.1;
-  color: var(--tinta);
-}
-
-.ig-block .body-text { max-width: 72mm; }
-
-.hashtag {
-  display: inline-block;
-  margin-top: 4mm;
-  padding: 1.5mm 4mm;
-  border: 0.3mm solid rgba(184, 150, 90, 0.5);
-  border-radius: 999px;
-  font-size: 6.5pt;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--dorado);
 }
 
 .dj-block h3 {
