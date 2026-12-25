@@ -1562,6 +1562,37 @@ body.video-mode { cursor: none; }
   .gift__data { grid-template-columns: 1fr; gap: 1.2rem; }
 }
 
+@media (max-width: 760px) {
+  .quote {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .quote__bg {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    transform: none;
+    will-change: auto;
+  }
+  .quote__bg::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42%;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(47, 51, 41, 0), var(--tinta));
+  }
+  .quote::after { display: none; }
+  .quote__inner {
+    margin: 0 auto;
+    padding: 0 1.5rem 4.25rem;
+  }
+}
+
 @media (max-width: 620px) {
   .hero { padding-top: 6rem; padding-bottom: 7rem; }
   .hero__names { letter-spacing: 0.09em; text-indent: 0.09em; }

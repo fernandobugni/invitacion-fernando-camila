@@ -94,7 +94,7 @@ window.CONFIG = {
       // En la web y en el PDF se muestran todos, uno debajo del otro.
       "Un sábado de 2016 comenzamos a hablar... y no paramos más.",
       "Compartimos bellos momentos y otros más desafiantes, pero siempre juntos.",
-      "Así pasaron días de estudio, de viajes, de mudanzas y hasta la llegada de Rocco!",
+      "Así pasaron días de estudio, de viajes, de mudanzas y también la llegada de Rocco!",
       "Ahora queremos dar un nuevo paso: reafirmar nuestra elección delante de todas las personas que queremos.",
       "Y vos sos una de ellas, por eso nos encantaría que nos acompañes.",
     ],
@@ -158,7 +158,7 @@ window.CONFIG = {
   invitado: {
     etiqueta: "Invitado de honor",
     nombre: "Rocco",
-    texto: "Después de tantos viajes, mudanzas y días compartidos, Rocco ya es parte de la familia. Por eso, aunque no use corbata, nos acompaña como nuestro invitado de honor.",
+    texto: "Como ya sabes, Rocco es parte de la familia hace varios años. Por eso, aunque no use corbata, nos acompañará como nuestro invitado de honor. Ya está elgiendo su outfit!",
     foto: "assets/photos/rocco2.jpeg",
   },
 
