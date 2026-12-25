@@ -171,17 +171,6 @@
     color: var(--tinta-suave);
   }
 
-  .details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 90px;
-    max-width: 1570px;
-    margin: 92px auto 0;
-    padding-top: 64px;
-    border-top: 1px solid rgba(184, 150, 90, 0.45);
-    text-align: center;
-  }
-
   .detail__label {
     margin: 0;
     font-family: var(--sans);
@@ -202,6 +191,23 @@
     color: var(--tinta);
   }
 
+  .detail__time {
+    margin: 14px 0 0;
+    font-family: var(--sans);
+    font-size: 31px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--salvia-oscura);
+  }
+
+  .civil {
+    max-width: 1570px;
+    margin: 64px auto 0;
+    padding-top: 56px;
+    border-top: 1px solid rgba(184, 150, 90, 0.45);
+    text-align: center;
+  }
+
   .detail__addr {
     margin: 16px 0 0;
     font-family: var(--sans);
@@ -212,14 +218,19 @@
     color: var(--tinta-suave);
   }
 
-  .detail__time {
+  .detail__addr a { color: inherit; text-decoration: none; }
+
+  .detail__link {
     margin: 14px 0 0;
     font-family: var(--sans);
-    font-size: 31px;
-    font-weight: 400;
-    letter-spacing: 0.2em;
+    font-size: 27px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
     color: var(--salvia-oscura);
+    word-break: break-all;
   }
+
+  .detail__link a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
 
   .foot {
     position: absolute;
@@ -252,22 +263,14 @@
     </h1>
     <p class="saludo">¡Nos casamos!</p>
     <span class="rule"></span>
-    <p class="date">Domingo 21 de febrero de 2027</p>
+    <p class="date">Jueves 18 de febrero de 2026</p>
     <p class="phrase">El mejor plan nos salió sin planearlo: quedarnos juntos.</p>
 
-    <div class="details">
-      <div>
-        <p class="detail__label">Ceremonia</p>
-        <p class="detail__place">Parroquia Nuestra Señora de la Guardia</p>
-        <p class="detail__addr">Constitución 3050<br>Punta Chica, San Fernando</p>
-        <p class="detail__time">12:15 hs</p>
-      </div>
-      <div>
-        <p class="detail__label">Fiesta</p>
-        <p class="detail__place">Pinotea Eventos</p>
-        <p class="detail__addr">Los Cerros 987<br>Loma Verde, Escobar</p>
-        <p class="detail__time">Luego de la ceremonia</p>
-      </div>
+    <div class="civil">
+      <p class="detail__label">Registro Civil San Fernando</p>
+      <p class="detail__time">11.30 horas</p>
+      <p class="detail__addr"><a href="https://maps.app.goo.gl/i85Rmxs8znVXD4BX9" target="_blank" rel="noopener">Belgrano 2112, San Fernando.<br>Provincia de Buenos Aires.</a></p>
+      <p class="detail__link"><a href="https://maps.app.goo.gl/i85Rmxs8znVXD4BX9" target="_blank" rel="noopener">https://maps.app.goo.gl/i85Rmxs8znVXD4BX9</a></p>
     </div>
   </main>
 
