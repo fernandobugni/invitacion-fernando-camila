@@ -235,7 +235,7 @@ window.CONFIG = {
   /* ---------- CIERRE ---------- */
   cierre: {
     foto: "assets/photos/foto-05.jpg", // Fondo de la última página del PDF
-    frase: ["Los esperamos.", "Gracias por ser parte.", "Nos vemos en la pista."],
+    frase: "Gracias por ser parte",
     firma: "Fernando & Camila",
     anio: "2027",
   },
