@@ -57,9 +57,9 @@ window.CONFIG = {
     etiqueta: "Ceremonia",
     lugar: "Parroquia Nuestra Señora de la Guardia",
     direccion: "Constitución 3050",
-    ciudad: "Punta Chica, San Fernando",
+    ciudad: "Victoria, San Fernando",
     hora: "12:15 hs",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Parroquia+Nuestra+Se%C3%B1ora+de+la+Guardia%2C+Constituci%C3%B3n+3050%2C+Punta+Chica",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Parroquia+Nuestra+Se%C3%B1ora+de+la+Guardia%2C+Constituci%C3%B3n+3050%2C+Victoria",
     icono: "anillos",
   },
 
@@ -78,7 +78,7 @@ window.CONFIG = {
   cita: {
     foto: "assets/photos/foto-01.jpg",
     textos: [
-      "Elegimos caminar juntos el resto del camino.",
+      "Elegimos caminar juntos el resto del camino",
 
     ],
     firma: "F & C",
@@ -88,7 +88,7 @@ window.CONFIG = {
   historia: {
     etiqueta: "Nuestra historia",
     titulo: [
-      "Entre risas, mates y planes sin fecha."
+      "Entre risas, mates y planes sin fecha"
     ],
     parrafos: [
       // En la web y en el PDF se muestran todos, uno debajo del otro.
@@ -105,7 +105,7 @@ window.CONFIG = {
   /* ---------- GALERÍA ---------- */
   galeria: {
     etiqueta: "Galería",
-    titulo: ["Nuestra historia en fotos", "Momentos que guardamos", "Un poco de nosotros"],
+    titulo: ["Nuestra historia en fotos"],
     subtitulo: "Tocá una foto para verla en grande",
     mezclar: true, // true = cambia el orden en cada visita
     // "horizontal: true" muestra la foto en formato apaisado en la marquesina.
@@ -192,10 +192,9 @@ window.CONFIG = {
   /* ---------- RSVP ---------- */
   rsvp: {
     etiqueta: "Confirmación",
-    titulo: ["¿Nos acompañás?", "Contanos si venís", "Reservá tu lugar"],
+    titulo: ["¿Nos acompañás?"],
     texto: [
-      "Nos ayudaría muchísimo saber con quién contamos. Confirmá tu asistencia antes de la fecha límite, una respuesta por persona.",
-      "Cada lugar lo pensamos con cariño. Confirmá antes de la fecha límite para que podamos organizar todo.",
+      "Nos ayudaría mucho saber con quién contamos",
     ],
     fechaLimite: "1 de febrero de 2027",
     boton: "Confirmar asistencia",
@@ -236,7 +235,7 @@ window.CONFIG = {
   /* ---------- CIERRE ---------- */
   cierre: {
     foto: "assets/photos/foto-05.jpg", // Fondo de la última página del PDF
-    frase: "Gracias por ser parte",
+    frase: ["Los esperamos.", "Gracias por ser parte.", "Nos vemos en la pista."],
     firma: "Fernando & Camila",
     anio: "2027",
   },
