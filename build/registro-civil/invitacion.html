@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Invitación Fernando &amp; Camila — Registro Civil</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+  :root {
+    --papel: #f7f3ea;
+    --papel-oscuro: #efe8da;
+    --salvia: #7c8f72;
+    --salvia-oscura: #5e7058;
+    --oliva: #a9b39a;
+    --dorado: #b8965a;
+    --tinta: #2f3329;
+    --tinta-suave: #5d6157;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 2480px;
+    height: 3508px;
+    overflow: hidden;
+  }
+
+  body {
+    position: relative;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* textura de papel sutil, como en la web */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  .rama {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .rama--tl { top: -71px; left: -94px; width: 1393px; opacity: 0.95; }
+  .rama--tr { top: -94px; right: -94px; width: 1181px; transform: scaleX(-1); opacity: 0.8; }
+  .rama--bl { bottom: -71px; left: -94px; width: 827px; transform: scaleY(-1) rotate(5deg); opacity: 0.5; }
+
+  .content {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    width: 1900px;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 0.38em;
+    text-indent: 0.38em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--salvia-oscura);
+  }
+
+  .kicker::before,
+  .kicker::after {
+    content: "";
+    width: 56px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .names {
+    margin: 46px 0 0;
+    font-family: var(--sans);
+    font-size: 168px;
+    font-weight: 200;
+    line-height: 0.98;
+    letter-spacing: 0.13em;
+    text-indent: 0.13em;
+    text-transform: uppercase;
+    color: var(--tinta);
+  }
+
+  .names span { display: block; }
+
+  .amp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 42px;
+    margin: 34px 0 24px;
+    font-family: var(--serif);
+    font-size: 122px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 0.7;
+    letter-spacing: 0;
+    color: var(--dorado);
+  }
+
+  .amp::before,
+  .amp::after {
+    content: "";
+    width: 250px;
+    height: 2px;
+    background: rgba(184, 150, 90, 0.55);
+  }
+
+  .saludo {
+    margin: 54px 0 0;
+    font-family: var(--sans);
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: 0.38em;
+    text-indent: 0.38em;
+    text-transform: uppercase;
+    color: var(--dorado);
+  }
+
+  .rule {
+    display: block;
+    width: 3px;
+    height: 96px;
+    margin: 48px auto;
+    background: rgba(124, 143, 114, 0.5);
+  }
+
+  .date {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 0.36em;
+    text-indent: 0.36em;
+    text-transform: uppercase;
+    color: var(--salvia-oscura);
+  }
+
+  .phrase {
+    max-width: 1250px;
+    margin: 62px auto 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 62px;
+    line-height: 1.35;
+    color: var(--tinta-suave);
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    max-width: 1570px;
+    margin: 92px auto 0;
+    padding-top: 64px;
+    border-top: 1px solid rgba(184, 150, 90, 0.45);
+    text-align: center;
+  }
+
+  .detail__label {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    text-transform: uppercase;
+    color: var(--dorado);
+  }
+
+  .detail__place {
+    margin: 20px 0 0;
+    font-family: var(--serif);
+    font-size: 66px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--tinta);
+  }
+
+  .detail__addr {
+    margin: 16px 0 0;
+    font-family: var(--sans);
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    color: var(--tinta-suave);
+  }
+
+  .detail__time {
+    margin: 14px 0 0;
+    font-family: var(--sans);
+    font-size: 31px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--salvia-oscura);
+  }
+
+  .foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 118px;
+    margin: 0;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+</style>
+</head>
+<body>
+  <img class="rama rama--tl" src="../../assets/img/rama.svg" alt="">
+  <img class="rama rama--tr" src="../../assets/img/rama.svg" alt="">
+  <img class="rama rama--bl" src="../../assets/img/rama.svg" alt="">
+
+  <main class="content">
+    <p class="kicker">La boda de</p>
+    <h1 class="names">
+      <span>Fernando</span>
+      <span class="amp">&amp;</span>
+      <span>Camila</span>
+    </h1>
+    <p class="saludo">¡Nos casamos!</p>
+    <span class="rule"></span>
+    <p class="date">Domingo 21 de febrero de 2027</p>
+    <p class="phrase">El mejor plan nos salió sin planearlo: quedarnos juntos.</p>
+
+    <div class="details">
+      <div>
+        <p class="detail__label">Ceremonia</p>
+        <p class="detail__place">Parroquia Nuestra Señora de la Guardia</p>
+        <p class="detail__addr">Constitución 3050<br>Punta Chica, San Fernando</p>
+        <p class="detail__time">12:15 hs</p>
+      </div>
+      <div>
+        <p class="detail__label">Fiesta</p>
+        <p class="detail__place">Pinotea Eventos</p>
+        <p class="detail__addr">Los Cerros 987<br>Loma Verde, Escobar</p>
+        <p class="detail__time">Luego de la ceremonia</p>
+      </div>
+    </div>
+  </main>
+
+  <p class="foot">Buenos Aires, Argentina</p>
+</body>
+</html>
