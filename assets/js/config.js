@@ -159,7 +159,7 @@ window.CONFIG = {
     etiqueta: "Invitado de honor",
     nombre: "Rocco",
     texto: "Como ya sabés, Rocco es parte de la familia hace varios años. Por eso, aunque no use corbata, nos acompañará como nuestro invitado de honor. Ya está eligiendo su outfit!",
-    foto: "assets/photos/rocco2.jpeg",
+    foto: "assets/photos/rocco-fiesta.jpeg",
   },
 
   /* ---------- REGALOS ---------- */
